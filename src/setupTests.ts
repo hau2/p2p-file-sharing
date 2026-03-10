@@ -10,5 +10,8 @@ Object.defineProperty(navigator, 'clipboard', {
 });
 
 // Mock URL.createObjectURL and URL.revokeObjectURL for assembler tests
-global.URL.createObjectURL = vi.fn().mockReturnValue('blob:mock-url');
-global.URL.revokeObjectURL = vi.fn();
+(globalThis as unknown as Record<string, unknown>).URL = {
+  ...URL,
+  createObjectURL: vi.fn().mockReturnValue('blob:mock-url'),
+  revokeObjectURL: vi.fn(),
+};
