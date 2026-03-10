@@ -42,7 +42,7 @@ created: 2026-03-10
 | 01-02 | 01 | 0 | CONN-02 | unit | `npx vitest run src/lib/peer.test.ts` | Wave 0 | ⬜ pending |
 | 01-03 | 01 | 0 | CONN-03 | unit (component render) | `npx vitest run src/components/sender/QRDisplay.test.tsx` | Wave 0 | ⬜ pending |
 | 01-04 | 01 | 0 | CONN-04 | unit | `npx vitest run src/pages/ReceiverPage.test.tsx` | Wave 0 | ⬜ pending |
-| 01-05 | 01 | 0 | CONN-05 | unit | `npx vitest run src/store/transferStore.test.ts` | Wave 0 | ⬜ pending |
+| 01-05 | 01 | 0 | CONN-05 | unit | `npx vitest run src/store/connectionReducer.test.ts` | Wave 0 | ⬜ pending |
 | 01-06 | 01 | 0 | CONN-06 | unit (mock clipboard) | `npx vitest run src/components/sender/QRDisplay.test.tsx` | Wave 0 | ⬜ pending |
 | 01-07 | 01 | 0 | CONN-07 | unit (fake timers) | `npx vitest run src/hooks/usePeer.test.ts` | Wave 0 | ⬜ pending |
 | 01-08 | 01 | 0 | CONN-08 | unit (mock PeerJS) | `npx vitest run src/hooks/usePeer.test.ts` | Wave 0 | ⬜ pending |
@@ -57,7 +57,7 @@ created: 2026-03-10
 - [ ] `vitest.config.ts` — Vitest configuration with jsdom environment
 - [ ] `src/setupTests.ts` — global test setup (mock PeerJS, mock navigator.clipboard)
 - [ ] `src/hooks/usePeer.test.ts` — covers CONN-01, CONN-07, CONN-08
-- [ ] `src/store/transferStore.test.ts` — covers CONN-05 (all state transitions)
+- [ ] `src/store/connectionReducer.test.ts` — covers CONN-05 (all state transitions)
 - [ ] `src/lib/peer.test.ts` — covers CONN-02
 - [ ] `src/components/sender/QRDisplay.test.tsx` — covers CONN-03, CONN-06
 - [ ] `src/pages/ReceiverPage.test.tsx` — covers CONN-04
