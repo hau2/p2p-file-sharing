@@ -17,5 +17,6 @@ export const PEER_CONFIG = {
 };
 
 export function buildShareUrl(peerId: string): string {
-  return `${window.location.origin}/#/receive/${peerId}`;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  return `${window.location.origin}${base}/#/receive/${peerId}`;
 }
