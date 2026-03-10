@@ -1,4 +1,4 @@
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QRDisplay } from './QRDisplay';
 
@@ -48,7 +48,10 @@ describe('QRDisplay', () => {
     vi.useFakeTimers();
     render(<QRDisplay shareUrl={shareUrl} />);
     const button = screen.getByRole('button', { name: /copy link/i });
-    await userEvent.click(button);
+    // Use fireEvent to avoid userEvent.setup() conflicting with existing clipboard mock
+    await act(async () => {
+      fireEvent.click(button);
+    });
     expect(screen.getByText(/copied!/i)).toBeInTheDocument();
     await act(async () => {
       vi.advanceTimersByTime(2100);
