@@ -29,7 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Copy-link button copies a working URL to clipboard that opens the receiver view
   4. If connection fails or times out, a clear error message appears with a retry option
   5. QR code disappears and resets after 5 minutes of no connection
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — Scaffold Vite+React+TS+Tailwind project, types, routing, test infra
+- [ ] 01-02-PLAN.md — Connection state machine, usePeer hook, status/error UI components
+- [ ] 01-03-PLAN.md — QR display, QR scanner, complete sender/receiver pages, human verify
 
 ### Phase 2: File Transfer Protocol
 **Goal**: A connected sender can transfer one or more files of any size to the receiver, who sees progress and receives the downloaded file
@@ -72,7 +76,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Connection | 0/TBD | Not started | - |
+| 1. Foundation & Connection | 0/3 | Planning complete | - |
 | 2. File Transfer Protocol | 0/TBD | Not started | - |
 | 3. Full UI & UX | 0/TBD | Not started | - |
 | 4. Cross-Platform Hardening | 0/TBD | Not started | - |
