@@ -20,7 +20,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Transfer
 
-- [ ] **XFER-01**: User can drag-drop or use file picker to select files
+- [x] **XFER-01**: User can drag-drop or use file picker to select files
 - [x] **XFER-02**: Files are chunked into ~64KB ArrayBuffer pieces for transfer
 - [x] **XFER-03**: Sender transmits file metadata (name, size, type, chunk count) before transfer
 - [x] **XFER-04**: Receiver sees file metadata preview and can accept/decline
@@ -93,7 +93,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONN-06 | Phase 1 | Complete |
 | CONN-07 | Phase 1 | Complete |
 | CONN-08 | Phase 1 | Complete |
-| XFER-01 | Phase 2 | Pending |
+| XFER-01 | Phase 2 | Complete |
 | XFER-02 | Phase 2 | Complete |
 | XFER-03 | Phase 2 | Complete |
 | XFER-04 | Phase 2 | Complete |

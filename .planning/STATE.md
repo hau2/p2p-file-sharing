@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 02-file-transfer-protocol-02-PLAN.md
-last_updated: "2026-03-10T13:50:41.514Z"
+stopped_at: Completed 02-file-transfer-protocol-03-PLAN.md
+last_updated: "2026-03-10T14:08:58.780Z"
 last_activity: 2026-03-10 — Plan 03 (QR connection UI + human-verified end-to-end flow) complete
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
   percent: 100
 ---
 
@@ -54,6 +54,7 @@ Progress: [██████████] 100% (Phase 1 complete)
 | Phase 01-foundation-connection P03 | ~15 | 2 tasks | 8 files |
 | Phase 02-file-transfer-protocol P01 | 8 | 2 tasks | 8 files |
 | Phase 02-file-transfer-protocol P02 | 12 | 2 tasks | 3 files |
+| Phase 02-file-transfer-protocol P03 | 15 | 3 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,8 @@ Recent decisions affecting current work:
 - [Phase 02-file-transfer-protocol]: assembleAndDownload uses 10-second setTimeout for URL.revokeObjectURL — gives browser time to start download before releasing blob URL
 - [Phase 02-file-transfer-protocol]: acceptResolverRef pattern: store Promise resolver in ref resolved by onData handler — avoids race between sendFiles await and accept message arrival
 - [Phase 02-file-transfer-protocol]: selectedFilesRef updated synchronously in selectFiles — ensures sendFiles reads current files in async context without stale closure
+- [Phase 02-file-transfer-protocol]: FileDropzone uses hidden input triggered by click on drop zone div to keep native file picker accessible without custom styling
+- [Phase 02-file-transfer-protocol]: New Transfer button only on sender (TransferProgress) not receiver — receiver passively waits for next incoming transfer
 
 ### Pending Todos
 
@@ -90,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-10T13:50:41.513Z
-Stopped at: Completed 02-file-transfer-protocol-02-PLAN.md
+Last session: 2026-03-10T14:08:58.778Z
+Stopped at: Completed 02-file-transfer-protocol-03-PLAN.md
 Resume file: None
