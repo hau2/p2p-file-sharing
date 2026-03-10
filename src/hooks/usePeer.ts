@@ -14,15 +14,14 @@ export interface UsePeerResult {
 export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): UsePeerResult {
   const [state, dispatch] = useReducer(connectionReducer, { status: 'idle' });
   const peerRef = useRef<Peer | null>(null);
-  // Track whether we need to create a new peer (for retry)
-  const shouldCreatePeer = useRef(true);
+  // Bump to force effect re-run on retry
+  const [retryCount, setRetryCount] = useReducer((c: number) => c + 1, 0);
 
   useEffect(() => {
-    if (!shouldCreatePeer.current) return;
+    dispatch({ type: 'RESET' });
 
     const peer = new Peer(PEER_CONFIG);
     peerRef.current = peer;
-    shouldCreatePeer.current = false;
 
     peer.on('open', (id: string) => {
       dispatch({ type: 'PEER_OPEN', peerId: id });
@@ -59,7 +58,7 @@ export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): Use
       peer.destroy();
       peerRef.current = null;
     };
-  }, [mode, targetPeerId, shouldCreatePeer.current]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mode, targetPeerId, retryCount]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 5-minute expiration timer when in awaiting_peer state
   useEffect(() => {
@@ -79,8 +78,7 @@ export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): Use
   }, [state.status]);
 
   const retry = () => {
-    shouldCreatePeer.current = true;
-    dispatch({ type: 'RESET' });
+    setRetryCount();
   };
 
   const peerId =
