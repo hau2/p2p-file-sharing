@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Connection** - Project scaffold, PeerJS signaling, QR code generation and scanning, connection state machine (completed 2026-03-10)
 - [x] **Phase 2: File Transfer Protocol** - Chunked backpressure-aware transfer, metadata handshake, progress tracking, multiple files (completed 2026-03-10)
-- [ ] **Phase 3: Full UI & UX** - Complete sender/receiver flows, dark mode, mobile-first layout, animated progress
+- [x] **Phase 3: Full UI & UX** - Complete sender/receiver flows, dark mode, mobile-first layout, animated progress (completed 2026-03-10)
 - [ ] **Phase 4: Cross-Platform Hardening** - iOS Safari mitigations, Android Chrome validation, desktop browser compatibility, camera permission UX
 
 ## Phase Details
@@ -60,7 +60,7 @@ Plans:
   2. Receiver view flows clearly: QR scanner → file preview → download progress in a single screen
   3. The app is usable and readable on a 375px phone screen in dark mode without horizontal scrolling
   4. Transfer progress is visually engaging beyond a plain bar (animated, communicates active state)
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 03-01-PLAN.md — TabBar component, route update, page layout restructure, dark mode hierarchy, mobile sizing
 - [ ] 03-02-PLAN.md — Shimmer animation on progress bars, human-verify complete UI polish
@@ -85,5 +85,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Connection | 3/3 | Complete   | 2026-03-10 |
 | 2. File Transfer Protocol | 3/3 | Complete | 2026-03-10 |
-| 3. Full UI & UX | 0/2 | Not started | - |
+| 3. Full UI & UX | 2/2 | Complete   | 2026-03-10 |
 | 4. Cross-Platform Hardening | 0/TBD | Not started | - |

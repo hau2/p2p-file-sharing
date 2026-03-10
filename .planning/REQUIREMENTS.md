@@ -38,7 +38,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **UI-03**: Receive view: QR scanner -> file preview -> download progress flow
 - [x] **UI-04**: Dark mode by default, clean minimal design
 - [x] **UI-05**: Mobile-first responsive layout
-- [ ] **UI-06**: Animated file transfer progress (visually engaging, not just a bar)
+- [x] **UI-06**: Animated file transfer progress (visually engaging, not just a bar)
 - [x] **UI-07**: Hash routing for static host compatibility
 
 ### Platform
@@ -108,7 +108,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-03 | Phase 3 | Complete |
 | UI-04 | Phase 3 | Complete |
 | UI-05 | Phase 3 | Complete |
-| UI-06 | Phase 3 | Pending |
+| UI-06 | Phase 3 | Complete |
 | UI-07 | Phase 1 | Complete |
 | PLAT-01 | Phase 4 | Pending |
 | PLAT-02 | Phase 4 | Pending |
