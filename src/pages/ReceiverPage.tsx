@@ -75,7 +75,7 @@ export default function ReceiverPage() {
                 )}
 
                 {transferState.status === 'complete' && (
-                  <div className="w-full">
+                  <div className="w-full flex flex-col items-center gap-4">
                     <ReceiveProgress
                       progress={transferState.progress}
                       perFileProgress={transferState.perFileProgress}
@@ -84,23 +84,46 @@ export default function ReceiverPage() {
                       totalFiles={transferState.totalFiles}
                       status={transferState.status}
                     />
+                    <button
+                      type="button"
+                      onClick={() => navigate('/')}
+                      className="min-h-[44px] inline-flex items-center justify-center px-6 py-2 rounded-lg bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 active:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+                    >
+                      Back to Home
+                    </button>
                   </div>
                 )}
 
                 {transferState.status === 'declined' && (
-                  <div className="bg-gray-900 rounded-xl p-4 w-full">
+                  <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-4">
                     <p className="text-yellow-400 text-center">You declined the transfer.</p>
+                    <button
+                      type="button"
+                      onClick={() => navigate('/')}
+                      className="min-h-[44px] inline-flex items-center justify-center px-6 py-2 rounded-lg bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 active:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+                    >
+                      Back to Home
+                    </button>
                   </div>
                 )}
               </>
             )}
 
             {state.status === 'error' && (
-              <ErrorBanner
-                message={state.message}
-                retryable={state.retryable}
-                onRetry={retry}
-              />
+              <div className="w-full flex flex-col items-center gap-4">
+                <ErrorBanner
+                  message={state.message}
+                  retryable={state.retryable}
+                  onRetry={retry}
+                />
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="min-h-[44px] inline-flex items-center justify-center px-6 py-2 rounded-lg bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 active:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+                >
+                  Back to Home
+                </button>
+              </div>
             )}
           </>
         )}
