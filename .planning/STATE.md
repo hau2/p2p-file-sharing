@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: planning
-stopped_at: Completed 01-foundation-connection-01-PLAN.md
-last_updated: "2026-03-10T12:53:00.116Z"
-last_activity: 2026-03-10 — Roadmap created, all 28 v1 requirements mapped to 4 phases
+status: executing
+stopped_at: Completed 01-foundation-connection-02-PLAN.md
+last_updated: "2026-03-10T12:58:33.001Z"
+last_activity: 2026-03-10 — Plan 01 (foundation scaffolding) complete
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 33
 ---
 
@@ -26,11 +26,11 @@ See: .planning/PROJECT.md (updated 2026-03-10)
 ## Current Position
 
 Phase: 1 of 4 (Foundation & Connection)
-Plan: 1 of 3 complete in current phase
-Status: In progress — Plan 01 complete, ready for Plan 02
-Last activity: 2026-03-10 — Plan 01 (foundation scaffolding) complete
+Plan: 2 of 3 complete in current phase
+Status: In progress — Plan 02 complete, ready for Plan 03
+Last activity: 2026-03-10 — Plan 02 (connection state machine + usePeer hook) complete
 
-Progress: [███░░░░░░░] 33%
+Progress: [███████░░░] 67%
 
 ## Performance Metrics
 
@@ -50,6 +50,7 @@ Progress: [███░░░░░░░] 33%
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 01-foundation-connection P02 | 3 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -66,6 +67,8 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-connection]: Added vitest/globals to tsconfig.app.json types array to allow vi to resolve during tsc -b builds
 - [Phase 01-foundation-connection]: Used @tailwindcss/vite CSS-first v4 approach: no tailwind.config.js, just @import in CSS
 - [Phase 01-foundation-connection]: Added peerjs to optimizeDeps.include in vite.config.ts — PeerJS ships as UMD, Vite requires explicit pre-bundling
+- [Phase 01-foundation-connection]: Used vi.hoisted() for MockPeer class definitions in usePeer tests — vi.mock factory is hoisted before class declarations, must use vi.hoisted() to make mock classes available
+- [Phase 01-foundation-connection]: shouldCreatePeer useRef flag pattern for retry in usePeer — avoids adding state to Peer creation effect dependencies which would recreate Peer on every state change
 
 ### Pending Todos
 
@@ -78,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-10T12:53:00.114Z
-Stopped at: Completed 01-foundation-connection-01-PLAN.md
+Last session: 2026-03-10T12:58:27.441Z
+Stopped at: Completed 01-foundation-connection-02-PLAN.md
 Resume file: None
