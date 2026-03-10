@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Connection
 
-- [ ] **CONN-01**: User can create a peer connection that generates a unique peer ID
+- [x] **CONN-01**: User can create a peer connection that generates a unique peer ID
 - [ ] **CONN-02**: App generates a QR code encoding the receiver URL with peer ID
 - [ ] **CONN-03**: QR code is large, clean, and scannable from ~30cm distance
 - [ ] **CONN-04**: Receiver can scan QR code via camera to auto-connect to sender
@@ -39,7 +39,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **UI-04**: Dark mode by default, clean minimal design
 - [ ] **UI-05**: Mobile-first responsive layout
 - [ ] **UI-06**: Animated file transfer progress (visually engaging, not just a bar)
-- [ ] **UI-07**: Hash routing for static host compatibility
+- [x] **UI-07**: Hash routing for static host compatibility
 
 ### Platform
 
@@ -85,7 +85,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CONN-01 | Phase 1 | Pending |
+| CONN-01 | Phase 1 | Complete |
 | CONN-02 | Phase 1 | Pending |
 | CONN-03 | Phase 1 | Pending |
 | CONN-04 | Phase 1 | Pending |
@@ -109,7 +109,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | UI-04 | Phase 3 | Pending |
 | UI-05 | Phase 3 | Pending |
 | UI-06 | Phase 3 | Pending |
-| UI-07 | Phase 1 | Pending |
+| UI-07 | Phase 1 | Complete |
 | PLAT-01 | Phase 4 | Pending |
 | PLAT-02 | Phase 4 | Pending |
 | PLAT-03 | Phase 4 | Pending |
