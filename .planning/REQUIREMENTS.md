@@ -33,11 +33,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### UI/UX
 
-- [ ] **UI-01**: Two main views: "Send" and "Receive" (tab or toggle)
-- [ ] **UI-02**: Send view: drag-drop zone -> QR display -> progress flow
-- [ ] **UI-03**: Receive view: QR scanner -> file preview -> download progress flow
-- [ ] **UI-04**: Dark mode by default, clean minimal design
-- [ ] **UI-05**: Mobile-first responsive layout
+- [x] **UI-01**: Two main views: "Send" and "Receive" (tab or toggle)
+- [x] **UI-02**: Send view: drag-drop zone -> QR display -> progress flow
+- [x] **UI-03**: Receive view: QR scanner -> file preview -> download progress flow
+- [x] **UI-04**: Dark mode by default, clean minimal design
+- [x] **UI-05**: Mobile-first responsive layout
 - [ ] **UI-06**: Animated file transfer progress (visually engaging, not just a bar)
 - [x] **UI-07**: Hash routing for static host compatibility
 
@@ -103,11 +103,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | XFER-08 | Phase 2 | Complete |
 | XFER-09 | Phase 2 | Complete |
 | XFER-10 | Phase 2 | Complete |
-| UI-01 | Phase 3 | Pending |
-| UI-02 | Phase 3 | Pending |
-| UI-03 | Phase 3 | Pending |
-| UI-04 | Phase 3 | Pending |
-| UI-05 | Phase 3 | Pending |
+| UI-01 | Phase 3 | Complete |
+| UI-02 | Phase 3 | Complete |
+| UI-03 | Phase 3 | Complete |
+| UI-04 | Phase 3 | Complete |
+| UI-05 | Phase 3 | Complete |
 | UI-06 | Phase 3 | Pending |
 | UI-07 | Phase 1 | Complete |
 | PLAT-01 | Phase 4 | Pending |
