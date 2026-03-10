@@ -114,4 +114,36 @@ describe('TransferProgress', () => {
     fireEvent.click(screen.getByText(/new transfer/i));
     expect(onReset).toHaveBeenCalledTimes(1);
   });
+
+  it('shows shimmer overlay when status is transferring', () => {
+    const { container } = render(
+      <TransferProgress
+        progress={0.5}
+        perFileProgress={0.5}
+        speedMBps={1.0}
+        currentFileIndex={0}
+        totalFiles={1}
+        status={'transferring' as TransferStatus}
+        onReset={onReset}
+      />
+    );
+    const shimmer = container.querySelector('[class*="animate-shimmer"]');
+    expect(shimmer).toBeTruthy();
+  });
+
+  it('does not show shimmer overlay when status is complete', () => {
+    const { container } = render(
+      <TransferProgress
+        progress={1}
+        perFileProgress={1}
+        speedMBps={0}
+        currentFileIndex={0}
+        totalFiles={1}
+        status={'complete' as TransferStatus}
+        onReset={onReset}
+      />
+    );
+    const shimmer = container.querySelector('[class*="animate-shimmer"]');
+    expect(shimmer).toBeNull();
+  });
 });

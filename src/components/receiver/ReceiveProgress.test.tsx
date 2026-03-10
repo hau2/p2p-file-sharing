@@ -74,4 +74,34 @@ describe('ReceiveProgress', () => {
     );
     expect(screen.queryByText(/File 1 of 1/)).toBeNull();
   });
+
+  it('shows shimmer overlay when status is transferring', () => {
+    const { container } = render(
+      <ReceiveProgress
+        progress={0.5}
+        perFileProgress={0.5}
+        speedMBps={1.0}
+        currentFileIndex={0}
+        totalFiles={1}
+        status={'transferring' as TransferStatus}
+      />
+    );
+    const shimmer = container.querySelector('[class*="animate-shimmer"]');
+    expect(shimmer).toBeTruthy();
+  });
+
+  it('does not show shimmer overlay when status is complete', () => {
+    const { container } = render(
+      <ReceiveProgress
+        progress={1}
+        perFileProgress={1}
+        speedMBps={0}
+        currentFileIndex={0}
+        totalFiles={1}
+        status={'complete' as TransferStatus}
+      />
+    );
+    const shimmer = container.querySelector('[class*="animate-shimmer"]');
+    expect(shimmer).toBeNull();
+  });
 });
