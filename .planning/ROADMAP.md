@@ -31,9 +31,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. QR code disappears and resets after 5 minutes of no connection
 **Plans:** 3/3 plans complete
 Plans:
-- [ ] 01-01-PLAN.md — Scaffold Vite+React+TS+Tailwind project, types, routing, test infra
-- [ ] 01-02-PLAN.md — Connection state machine, usePeer hook, status/error UI components
-- [ ] 01-03-PLAN.md — QR display, QR scanner, complete sender/receiver pages, human verify
+- [x] 01-01-PLAN.md — Scaffold Vite+React+TS+Tailwind project, types, routing, test infra
+- [x] 01-02-PLAN.md — Connection state machine, usePeer hook, status/error UI components
+- [x] 01-03-PLAN.md — QR display, QR scanner, complete sender/receiver pages, human verify
 
 ### Phase 2: File Transfer Protocol
 **Goal**: A connected sender can transfer one or more files of any size to the receiver, who sees progress and receives the downloaded file
@@ -45,7 +45,11 @@ Plans:
   3. Both sender and receiver see a real-time progress percentage and MB/s transfer speed during transfer
   4. A 200MB+ file transfers successfully without the browser tab crashing on either device
   5. After transfer completes, clicking "New transfer" resets both sides without a page reload
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 02-01-PLAN.md — Transfer types, chunker, assembler, transfer reducer (pure logic + TDD)
+- [ ] 02-02-PLAN.md — Extend usePeer, build useFileTransfer hook with backpressure + progress
+- [ ] 02-03-PLAN.md — Sender/receiver UI components, page wiring, human-verify end-to-end
 
 ### Phase 3: Full UI & UX
 **Goal**: The app has a polished, mobile-first dark mode interface that guides users through the send or receive flow without confusion
@@ -77,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Connection | 3/3 | Complete   | 2026-03-10 |
-| 2. File Transfer Protocol | 0/TBD | Not started | - |
+| 2. File Transfer Protocol | 0/3 | Not started | - |
 | 3. Full UI & UX | 0/TBD | Not started | - |
 | 4. Cross-Platform Hardening | 0/TBD | Not started | - |
