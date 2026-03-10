@@ -6,6 +6,7 @@ import { FilePreview } from '../components/receiver/FilePreview';
 import { ReceiveProgress } from '../components/receiver/ReceiveProgress';
 import { ConnectionStatus } from '../components/shared/ConnectionStatus';
 import { ErrorBanner } from '../components/shared/ErrorBanner';
+import { TabBar } from '../components/shared/TabBar';
 
 export default function ReceiverPage() {
   const { peerId } = useParams<{ peerId: string }>();
@@ -14,21 +15,23 @@ export default function ReceiverPage() {
   const { state: transferState, acceptTransfer, declineTransfer } = useFileTransfer(connection);
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md flex flex-col items-center gap-6">
-        <h1 className="text-3xl font-bold">Receive Files</h1>
+    <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-start pt-8 pb-8 p-4">
+      <div className="w-full max-w-sm flex flex-col items-center gap-6">
+        <h1 className="text-xl font-bold text-white text-center">Drop</h1>
+
+        {!peerId && <TabBar />}
 
         {!peerId ? (
-          <>
+          <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-4">
             <p className="text-sm text-gray-400 text-center">
               Scan a QR code to connect to the sender
             </p>
             <QRScanner onScan={(id) => navigate(`/receive/${id}`)} />
-          </>
+          </div>
         ) : (
           <>
             {state.status === 'idle' && (
-              <div className="flex flex-col items-center gap-3 text-gray-400">
+              <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-3 text-gray-400">
                 <div className="h-8 w-8 rounded-full border-2 border-gray-500 border-t-indigo-400 animate-spin" />
                 <p className="text-sm">Connecting...</p>
               </div>
@@ -41,9 +44,11 @@ export default function ReceiverPage() {
             {state.status === 'connected' && (
               <>
                 {transferState.status === 'idle' && (
-                  <p className="text-lg font-medium text-green-400">
-                    Connected! Waiting for files...
-                  </p>
+                  <div className="bg-gray-900 rounded-xl p-4 w-full">
+                    <p className="text-lg font-medium text-green-400 text-center">
+                      Connected! Waiting for files...
+                    </p>
+                  </div>
                 )}
 
                 {transferState.status === 'awaiting-accept' && transferState.pendingMeta && (
@@ -83,7 +88,9 @@ export default function ReceiverPage() {
                 )}
 
                 {transferState.status === 'declined' && (
-                  <p className="text-yellow-400 text-center">You declined the transfer.</p>
+                  <div className="bg-gray-900 rounded-xl p-4 w-full">
+                    <p className="text-yellow-400 text-center">You declined the transfer.</p>
+                  </div>
                 )}
               </>
             )}

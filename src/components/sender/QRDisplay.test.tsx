@@ -19,10 +19,10 @@ describe('QRDisplay', () => {
     expect(qr).toHaveAttribute('data-value', shareUrl);
   });
 
-  it('renders QRCodeSVG with size 300', () => {
+  it('renders QRCodeSVG with size 240', () => {
     render(<QRDisplay shareUrl={shareUrl} />);
     const qr = screen.getByTestId('qr-code');
-    expect(qr).toHaveAttribute('data-size', '300');
+    expect(qr).toHaveAttribute('data-size', '240');
   });
 
   it('renders a Copy Link button', () => {

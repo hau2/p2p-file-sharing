@@ -29,8 +29,10 @@ export function QRDisplay({ shareUrl }: QRDisplayProps) {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="bg-white p-4 rounded-xl shadow-md">
-        <QRCodeSVG value={shareUrl} size={300} level="M" includeMargin={true} />
+      <div className="w-full flex justify-center">
+        <div className="bg-white p-4 rounded-xl shadow-md">
+          <QRCodeSVG value={shareUrl} size={240} level="M" includeMargin={true} />
+        </div>
       </div>
       <button
         type="button"

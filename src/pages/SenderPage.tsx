@@ -6,32 +6,37 @@ import { FileDropzone } from '../components/sender/FileDropzone';
 import { TransferProgress } from '../components/sender/TransferProgress';
 import { ConnectionStatus } from '../components/shared/ConnectionStatus';
 import { ErrorBanner } from '../components/shared/ErrorBanner';
+import { TabBar } from '../components/shared/TabBar';
 
 export default function SenderPage() {
   const { state, retry, peerId, connection } = usePeer('sender');
   const shareUrl = peerId ? buildShareUrl(peerId) : null;
   const { state: transferState, selectFiles, sendFiles, resetTransfer } = useFileTransfer(connection);
 
+  const showTabBar = state.status === 'idle' || state.status === 'awaiting_peer';
+
   return (
-    <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md flex flex-col items-center gap-6">
-        <h1 className="text-3xl font-bold">Send Files</h1>
+    <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-start pt-8 pb-8 p-4">
+      <div className="w-full max-w-sm flex flex-col items-center gap-6">
+        <h1 className="text-xl font-bold text-white text-center">Drop</h1>
+
+        {showTabBar && <TabBar />}
 
         {state.status === 'idle' && (
-          <div className="flex flex-col items-center gap-3 text-gray-400">
+          <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-3 text-gray-400">
             <div className="h-8 w-8 rounded-full border-2 border-gray-500 border-t-indigo-400 animate-spin" />
             <p className="text-sm">Generating connection...</p>
           </div>
         )}
 
         {state.status === 'awaiting_peer' && shareUrl && (
-          <>
+          <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-4">
             <p className="text-sm text-gray-400 text-center">
               Scan this QR code on another device to connect
             </p>
             <QRDisplay shareUrl={shareUrl} />
             <ConnectionStatus state={state} />
-          </>
+          </div>
         )}
 
         {state.status === 'connected' && (
@@ -39,15 +44,17 @@ export default function SenderPage() {
             <ConnectionStatus state={state} />
 
             {(transferState.status === 'idle' || transferState.status === 'selecting') && (
-              <FileDropzone
-                onFilesSelected={selectFiles}
-                onSend={sendFiles}
-                selectedFiles={transferState.selectedFiles}
-              />
+              <div className="bg-gray-900 rounded-xl p-4 w-full">
+                <FileDropzone
+                  onFilesSelected={selectFiles}
+                  onSend={sendFiles}
+                  selectedFiles={transferState.selectedFiles}
+                />
+              </div>
             )}
 
             {transferState.status === 'awaiting-accept' && (
-              <div className="flex flex-col items-center gap-3 text-gray-400">
+              <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-3 text-gray-400">
                 <div className="h-8 w-8 rounded-full border-2 border-gray-500 border-t-indigo-400 animate-spin" />
                 <p className="text-sm">Waiting for receiver to accept...</p>
               </div>
@@ -82,7 +89,7 @@ export default function SenderPage() {
             )}
 
             {transferState.status === 'declined' && (
-              <div className="flex flex-col items-center gap-4">
+              <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-4">
                 <p className="text-red-400 text-center">Receiver declined the transfer.</p>
                 <button
                   type="button"
@@ -95,7 +102,7 @@ export default function SenderPage() {
             )}
 
             {transferState.status === 'error' && (
-              <div className="flex flex-col items-center gap-4">
+              <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-4">
                 <p className="text-red-400 text-center">{transferState.error ?? 'Transfer failed.'}</p>
                 <button
                   type="button"
@@ -110,7 +117,7 @@ export default function SenderPage() {
         )}
 
         {state.status === 'expired' && (
-          <div className="flex flex-col items-center gap-4">
+          <div className="bg-gray-900 rounded-xl p-4 w-full flex flex-col items-center gap-4">
             <ConnectionStatus state={state} />
             <p className="text-sm text-gray-400 text-center">
               Your session has expired after 5 minutes.

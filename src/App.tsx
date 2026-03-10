@@ -8,7 +8,7 @@ const router = createHashRouter([
     element: <SenderPage />,
   },
   {
-    path: '/receive/:peerId',
+    path: '/receive/:peerId?',
     element: <ReceiverPage />,
   },
 ]);

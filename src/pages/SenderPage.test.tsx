@@ -13,7 +13,6 @@ vi.mock('react-router', async (importOriginal) => {
 });
 
 // Mock usePeer
-const mockPeerState: ConnectionState = { status: 'idle' };
 vi.mock('../hooks/usePeer', () => ({
   usePeer: vi.fn().mockReturnValue({
     state: { status: 'idle' } as ConnectionState,
@@ -30,6 +29,8 @@ vi.mock('../hooks/useFileTransfer', () => ({
     selectFiles: vi.fn(),
     sendFiles: vi.fn(),
     resetTransfer: vi.fn(),
+    acceptTransfer: vi.fn(),
+    declineTransfer: vi.fn(),
   }),
 }));
 
@@ -83,6 +84,8 @@ describe('SenderPage', () => {
       selectFiles: vi.fn(),
       sendFiles: vi.fn(),
       resetTransfer: vi.fn(),
+      acceptTransfer: vi.fn(),
+      declineTransfer: vi.fn(),
     });
   }
 

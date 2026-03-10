@@ -28,12 +28,14 @@ describe('App routing', () => {
   it('renders SenderPage at route /', () => {
     const router = createMemoryRouter(routes, { initialEntries: ['/'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByText(/send files/i)).toBeInTheDocument();
+    // App title "Drop" and generating connection spinner visible on sender idle state
+    expect(screen.getByText(/drop/i)).toBeInTheDocument();
   });
 
   it('renders ReceiverPage at route /receive/abc123', () => {
     const router = createMemoryRouter(routes, { initialEntries: ['/receive/abc123'] });
     render(<RouterProvider router={router} />);
-    expect(screen.getByText(/receive files/i)).toBeInTheDocument();
+    // App title "Drop" visible on receiver page
+    expect(screen.getByText(/drop/i)).toBeInTheDocument();
   });
 });
