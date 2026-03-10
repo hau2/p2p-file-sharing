@@ -9,11 +9,13 @@ export interface UsePeerResult {
   state: ConnectionState;
   retry: () => void;
   peerId: string | null;
+  connection: DataConnection | null;
 }
 
 export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): UsePeerResult {
   const [state, dispatch] = useReducer(connectionReducer, { status: 'idle' });
   const peerRef = useRef<Peer | null>(null);
+  const connRef = useRef<DataConnection | null>(null);
   // Bump to force effect re-run on retry
   const [retryCount, setRetryCount] = useReducer((c: number) => c + 1, 0);
 
@@ -29,6 +31,7 @@ export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): Use
       if (mode === 'receiver' && targetPeerId) {
         const conn: DataConnection = peer.connect(targetPeerId);
         conn.on('open', () => {
+          connRef.current = conn;
           dispatch({ type: 'PEER_CONNECTED', peerId: conn.peer });
         });
       }
@@ -37,6 +40,7 @@ export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): Use
     if (mode === 'sender') {
       peer.on('connection', (conn: DataConnection) => {
         conn.on('open', () => {
+          connRef.current = conn;
           dispatch({ type: 'PEER_CONNECTED', peerId: conn.peer });
         });
       });
@@ -57,6 +61,7 @@ export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): Use
     return () => {
       peer.destroy();
       peerRef.current = null;
+      connRef.current = null;
     };
   }, [mode, targetPeerId, retryCount]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -84,5 +89,5 @@ export function usePeer(mode: 'sender' | 'receiver', targetPeerId?: string): Use
   const peerId =
     state.status === 'awaiting_peer' || state.status === 'connected' ? state.peerId : null;
 
-  return { state, retry, peerId };
+  return { state, retry, peerId, connection: connRef.current };
 }
