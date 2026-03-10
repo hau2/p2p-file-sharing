@@ -24,10 +24,10 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **XFER-02**: Files are chunked into ~64KB ArrayBuffer pieces for transfer
 - [x] **XFER-03**: Sender transmits file metadata (name, size, type, chunk count) before transfer
 - [x] **XFER-04**: Receiver sees file metadata preview and can accept/decline
-- [ ] **XFER-05**: Real-time progress bar with percentage for both sender and receiver
-- [ ] **XFER-06**: Transfer speed indicator (MB/s) during active transfer
-- [ ] **XFER-07**: Multiple file support with per-file and overall progress
-- [ ] **XFER-08**: Backpressure handling to prevent DataChannel buffer overflow
+- [x] **XFER-05**: Real-time progress bar with percentage for both sender and receiver
+- [x] **XFER-06**: Transfer speed indicator (MB/s) during active transfer
+- [x] **XFER-07**: Multiple file support with per-file and overall progress
+- [x] **XFER-08**: Backpressure handling to prevent DataChannel buffer overflow
 - [x] **XFER-09**: File saves to receiver's device on completion
 - [x] **XFER-10**: "New transfer" button resets state without page reload
 
@@ -97,10 +97,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | XFER-02 | Phase 2 | Complete |
 | XFER-03 | Phase 2 | Complete |
 | XFER-04 | Phase 2 | Complete |
-| XFER-05 | Phase 2 | Pending |
-| XFER-06 | Phase 2 | Pending |
-| XFER-07 | Phase 2 | Pending |
-| XFER-08 | Phase 2 | Pending |
+| XFER-05 | Phase 2 | Complete |
+| XFER-06 | Phase 2 | Complete |
+| XFER-07 | Phase 2 | Complete |
+| XFER-08 | Phase 2 | Complete |
 | XFER-09 | Phase 2 | Complete |
 | XFER-10 | Phase 2 | Complete |
 | UI-01 | Phase 3 | Pending |
