@@ -38,15 +38,16 @@ created: 2026-03-10
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 02-01-01 | 01 | 1 | XFER-02 | unit | `npx vitest run src/lib/chunker.test.ts` | ❌ W0 | ⬜ pending |
-| 02-01-02 | 01 | 1 | XFER-09 | unit | `npx vitest run src/lib/assembler.test.ts` | ❌ W0 | ⬜ pending |
-| 02-01-03 | 01 | 1 | XFER-04, XFER-10 | unit | `npx vitest run src/store/transferReducer.test.ts` | ❌ W0 | ⬜ pending |
-| 02-02-01 | 02 | 2 | XFER-01 | unit | `npx vitest run src/components/sender/FileDropzone.test.tsx` | ❌ W0 | ⬜ pending |
-| 02-02-02 | 02 | 2 | XFER-03, XFER-05, XFER-06, XFER-07, XFER-08 | unit | `npx vitest run src/hooks/useFileTransfer.test.ts` | ❌ W0 | ⬜ pending |
-| 02-03-01 | 03 | 3 | XFER-04 | unit | `npx vitest run src/components/receiver/FilePreview.test.tsx` | ❌ W0 | ⬜ pending |
-| 02-03-02 | 03 | 3 | XFER-10 | unit | `npx vitest run src/components/sender/TransferProgress.test.tsx` | ❌ W0 | ⬜ pending |
+| 02-01-01 | 01 | 1 | XFER-02 | unit | `npx vitest run src/lib/chunker.test.ts` | W0 | pending |
+| 02-01-02 | 01 | 1 | XFER-09 | unit | `npx vitest run src/lib/assembler.test.ts` | W0 | pending |
+| 02-01-03 | 01 | 1 | XFER-04, XFER-10 | unit | `npx vitest run src/store/transferReducer.test.ts` | W0 | pending |
+| 02-02-01 | 02 | 2 | XFER-01 | unit | `npx vitest run src/components/sender/FileDropzone.test.tsx` | W0 | pending |
+| 02-02-02 | 02 | 2 | XFER-03, XFER-05, XFER-06, XFER-07, XFER-08 | unit | `npx vitest run src/hooks/useFileTransfer.test.ts` | W0 | pending |
+| 02-03-01 | 03 | 3 | XFER-04 | unit | `npx vitest run src/components/receiver/FilePreview.test.tsx` | W0 | pending |
+| 02-03-02 | 03 | 3 | XFER-10 | unit | `npx vitest run src/components/sender/TransferProgress.test.tsx` | W0 | pending |
+| 02-03-03 | 03 | 3 | XFER-05, XFER-06 | unit | `npx vitest run src/components/receiver/ReceiveProgress.test.tsx` | W0 | pending |
 
-*Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
+*Status: pending / green / red / flaky*
 
 ---
 
@@ -59,6 +60,7 @@ created: 2026-03-10
 - [ ] `src/components/sender/FileDropzone.test.tsx` — stubs for XFER-01 (drag-drop + picker)
 - [ ] `src/components/receiver/FilePreview.test.tsx` — stubs for XFER-04 (accept/decline)
 - [ ] `src/components/sender/TransferProgress.test.tsx` — stubs for XFER-10 (new transfer button)
+- [ ] `src/components/receiver/ReceiveProgress.test.tsx` — stubs for XFER-05, XFER-06 (progress bar, speed, complete state)
 - [ ] `src/setupTests.ts` — add `URL.createObjectURL` and `URL.revokeObjectURL` mocks
 
 ---
