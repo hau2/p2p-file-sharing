@@ -62,8 +62,8 @@ Plans:
   4. Transfer progress is visually engaging beyond a plain bar (animated, communicates active state)
 **Plans:** 2/2 plans complete
 Plans:
-- [ ] 03-01-PLAN.md — TabBar component, route update, page layout restructure, dark mode hierarchy, mobile sizing
-- [ ] 03-02-PLAN.md — Shimmer animation on progress bars, human-verify complete UI polish
+- [x] 03-01-PLAN.md — TabBar component, route update, page layout restructure, dark mode hierarchy, mobile sizing
+- [x] 03-02-PLAN.md — Shimmer animation on progress bars, human-verify complete UI polish
 
 ### Phase 4: Cross-Platform Hardening
 **Goal**: The app works reliably on all target platforms including iOS Safari as both sender and receiver, Android Chrome, and all major desktop browsers
@@ -74,7 +74,10 @@ Plans:
   2. An iOS device attempting to send a file receives a clear, actionable error if the DataChannel send capability is broken, rather than an infinite progress bar
   3. Camera permission is requested with a clear prompt; if denied, a fallback UI appears offering the copy-link method instead
   4. The app functions on desktop Chrome, Firefox, Safari, and Edge without layout or functional regressions
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 04-01-PLAN.md — iOS DataChannel probe detection + camera permission denied fallback
+- [ ] 04-02-PLAN.md — Defensive file download fallback + cross-platform human-verify
 
 ## Progress
 
@@ -86,4 +89,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Connection | 3/3 | Complete   | 2026-03-10 |
 | 2. File Transfer Protocol | 3/3 | Complete | 2026-03-10 |
 | 3. Full UI & UX | 2/2 | Complete   | 2026-03-10 |
-| 4. Cross-Platform Hardening | 0/TBD | Not started | - |
+| 4. Cross-Platform Hardening | 0/2 | Planning complete | - |
