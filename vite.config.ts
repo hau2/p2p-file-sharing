@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/p2p-file-sharing/',
+  base: '/p2p-share/',
   plugins: [
     react(),
     tailwindcss(),
