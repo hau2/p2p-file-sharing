@@ -77,11 +77,20 @@ export function useFileTransfer(connection: DataConnection | null): UseFileTrans
     if (!connection) return;
 
     const onData = (data: unknown) => {
+      // Handle chunks: ArrayBuffer, Uint8Array, or other typed arrays (varies by platform)
       if (data instanceof ArrayBuffer) {
-        // Receiver: incoming chunk
         chunksRef.current.push(data);
         dispatchRef.current({ type: 'CHUNK_RECEIVED', bytes: data.byteLength });
         updateSpeed(data.byteLength);
+        return;
+      }
+      if (ArrayBuffer.isView(data)) {
+        const view = data as Uint8Array;
+        const buffer = new ArrayBuffer(view.byteLength);
+        new Uint8Array(buffer).set(new Uint8Array(view.buffer, view.byteOffset, view.byteLength));
+        chunksRef.current.push(buffer);
+        dispatchRef.current({ type: 'CHUNK_RECEIVED', bytes: buffer.byteLength });
+        updateSpeed(buffer.byteLength);
         return;
       }
 
@@ -165,8 +174,7 @@ export function useFileTransfer(connection: DataConnection | null): UseFileTrans
         const chunkCount = getChunkCount(file.size);
 
         // Send file-meta
-        const meta = {
-          type: 'file-meta' as const,
+        const meta: FileTransferMeta = {
           fileIndex: i,
           totalFiles: files.length,
           name: file.name,
@@ -174,7 +182,10 @@ export function useFileTransfer(connection: DataConnection | null): UseFileTrans
           fileType: file.type || 'application/octet-stream',
           chunkCount,
         };
-        connection.send(meta);
+        connection.send({ type: 'file-meta' as const, ...meta });
+
+        // Set pendingMeta on sender so progress tracking works
+        dispatchRef.current({ type: 'FILE_META_RECEIVED', meta });
 
         // Wait for receiver to accept
         await new Promise<void>((resolve) => {
