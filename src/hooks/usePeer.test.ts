@@ -1,73 +1,76 @@
 import { renderHook, act } from '@testing-library/react';
 import { usePeer } from './usePeer';
 
-// Mock PeerJS module
-let mockPeerInstances: MockPeer[] = [];
+// Use vi.hoisted so that the mock classes are available when vi.mock is hoisted
+const { MockPeer, MockDataConnection, mockPeerInstances } = vi.hoisted(() => {
+  const mockPeerInstances: MockPeer[] = [];
 
-class MockPeer {
-  private handlers: Record<string, ((...args: unknown[]) => void)[]> = {};
-  destroyed = false;
-  disconnected = false;
+  class MockDataConnection {
+    peer: string;
+    private handlers: Record<string, ((...args: unknown[]) => void)[]> = {};
 
-  constructor() {
-    mockPeerInstances.push(this);
-  }
-
-  on(event: string, handler: (...args: unknown[]) => void) {
-    if (!this.handlers[event]) {
-      this.handlers[event] = [];
+    constructor(peerId: string) {
+      this.peer = peerId;
     }
-    this.handlers[event].push(handler);
-    return this;
-  }
 
-  emit(event: string, ...args: unknown[]) {
-    const handlers = this.handlers[event] || [];
-    handlers.forEach((h) => h(...args));
-  }
-
-  connect(targetId: string) {
-    const conn = new MockDataConnection(targetId);
-    return conn;
-  }
-
-  destroy() {
-    this.destroyed = true;
-  }
-
-  reconnect() {
-    this.disconnected = false;
-  }
-}
-
-class MockDataConnection {
-  peer: string;
-  private handlers: Record<string, ((...args: unknown[]) => void)[]> = {};
-
-  constructor(peerId: string) {
-    this.peer = peerId;
-  }
-
-  on(event: string, handler: (...args: unknown[]) => void) {
-    if (!this.handlers[event]) {
-      this.handlers[event] = [];
+    on(event: string, handler: (...args: unknown[]) => void) {
+      if (!this.handlers[event]) {
+        this.handlers[event] = [];
+      }
+      this.handlers[event].push(handler);
+      return this;
     }
-    this.handlers[event].push(handler);
-    return this;
+
+    emit(event: string, ...args: unknown[]) {
+      const handlers = this.handlers[event] || [];
+      handlers.forEach((h) => h(...args));
+    }
   }
 
-  emit(event: string, ...args: unknown[]) {
-    const handlers = this.handlers[event] || [];
-    handlers.forEach((h) => h(...args));
+  class MockPeer {
+    private handlers: Record<string, ((...args: unknown[]) => void)[]> = {};
+    destroyed = false;
+
+    constructor() {
+      mockPeerInstances.push(this);
+    }
+
+    on(event: string, handler: (...args: unknown[]) => void) {
+      if (!this.handlers[event]) {
+        this.handlers[event] = [];
+      }
+      this.handlers[event].push(handler);
+      return this;
+    }
+
+    emit(event: string, ...args: unknown[]) {
+      const handlers = this.handlers[event] || [];
+      handlers.forEach((h) => h(...args));
+    }
+
+    connect(targetId: string) {
+      const conn = new MockDataConnection(targetId);
+      return conn;
+    }
+
+    destroy() {
+      this.destroyed = true;
+    }
+
+    reconnect() {
+      // no-op for tests
+    }
   }
-}
+
+  return { MockPeer, MockDataConnection, mockPeerInstances };
+});
 
 vi.mock('peerjs', () => ({
   Peer: MockPeer,
 }));
 
 beforeEach(() => {
-  mockPeerInstances = [];
+  mockPeerInstances.length = 0;
   vi.useFakeTimers();
 });
 
@@ -203,7 +206,6 @@ describe('usePeer - sender mode', () => {
       result.current.retry();
     });
 
-    // Should reset to idle first, then a new peer should be created
     // Give effect time to run
     await act(async () => {
       await Promise.resolve();
@@ -216,14 +218,14 @@ describe('usePeer - sender mode', () => {
 });
 
 describe('usePeer - receiver mode', () => {
-  it('creates a Peer and connects to target peer on open', () => {
+  it('creates a Peer and dispatches PEER_OPEN with peerId on open', () => {
     const { result } = renderHook(() => usePeer('receiver', 'target-peer-id'));
 
     act(() => {
       mockPeerInstances[0].emit('open', 'my-peer-id');
     });
 
-    // Should have attempted connection
+    // Should be in awaiting_peer state after open
     expect(result.current.state.status).toBe('awaiting_peer');
   });
 
