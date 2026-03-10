@@ -21,15 +21,15 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Transfer
 
 - [ ] **XFER-01**: User can drag-drop or use file picker to select files
-- [ ] **XFER-02**: Files are chunked into ~64KB ArrayBuffer pieces for transfer
-- [ ] **XFER-03**: Sender transmits file metadata (name, size, type, chunk count) before transfer
-- [ ] **XFER-04**: Receiver sees file metadata preview and can accept/decline
+- [x] **XFER-02**: Files are chunked into ~64KB ArrayBuffer pieces for transfer
+- [x] **XFER-03**: Sender transmits file metadata (name, size, type, chunk count) before transfer
+- [x] **XFER-04**: Receiver sees file metadata preview and can accept/decline
 - [ ] **XFER-05**: Real-time progress bar with percentage for both sender and receiver
 - [ ] **XFER-06**: Transfer speed indicator (MB/s) during active transfer
 - [ ] **XFER-07**: Multiple file support with per-file and overall progress
 - [ ] **XFER-08**: Backpressure handling to prevent DataChannel buffer overflow
-- [ ] **XFER-09**: File saves to receiver's device on completion
-- [ ] **XFER-10**: "New transfer" button resets state without page reload
+- [x] **XFER-09**: File saves to receiver's device on completion
+- [x] **XFER-10**: "New transfer" button resets state without page reload
 
 ### UI/UX
 
@@ -94,15 +94,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONN-07 | Phase 1 | Complete |
 | CONN-08 | Phase 1 | Complete |
 | XFER-01 | Phase 2 | Pending |
-| XFER-02 | Phase 2 | Pending |
-| XFER-03 | Phase 2 | Pending |
-| XFER-04 | Phase 2 | Pending |
+| XFER-02 | Phase 2 | Complete |
+| XFER-03 | Phase 2 | Complete |
+| XFER-04 | Phase 2 | Complete |
 | XFER-05 | Phase 2 | Pending |
 | XFER-06 | Phase 2 | Pending |
 | XFER-07 | Phase 2 | Pending |
 | XFER-08 | Phase 2 | Pending |
-| XFER-09 | Phase 2 | Pending |
-| XFER-10 | Phase 2 | Pending |
+| XFER-09 | Phase 2 | Complete |
+| XFER-10 | Phase 2 | Complete |
 | UI-01 | Phase 3 | Pending |
 | UI-02 | Phase 3 | Pending |
 | UI-03 | Phase 3 | Pending |

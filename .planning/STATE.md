@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 01-foundation-connection-03-PLAN.md
-last_updated: "2026-03-10T13:16:01.811Z"
+stopped_at: Completed 02-file-transfer-protocol-01-PLAN.md
+last_updated: "2026-03-10T13:44:54.551Z"
 last_activity: 2026-03-10 — Plan 03 (QR connection UI + human-verified end-to-end flow) complete
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 6
+  completed_plans: 4
   percent: 100
 ---
 
@@ -52,6 +52,7 @@ Progress: [██████████] 100% (Phase 1 complete)
 *Updated after each plan completion*
 | Phase 01-foundation-connection P02 | 3 | 2 tasks | 7 files |
 | Phase 01-foundation-connection P03 | ~15 | 2 tasks | 8 files |
+| Phase 02-file-transfer-protocol P01 | 8 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,9 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-connection]: Used vi.hoisted() for MockPeer class definitions in usePeer tests — vi.mock factory is hoisted before class declarations, must use vi.hoisted() to make mock classes available
 - [Phase 01-foundation-connection]: shouldCreatePeer useRef flag pattern for retry in usePeer — avoids adding state to Peer creation effect dependencies which would recreate Peer on every state change
 - [Phase 01-foundation-connection P03]: React StrictMode double-mount guard via hasInitialized useRef in usePeer — prevents second effect mount from creating a duplicate PeerJS Peer instance that immediately self-destructs
+- [Phase 02-file-transfer-protocol]: fileChunkGenerator uses async generator with file.slice().arrayBuffer() — lazy chunk production for large files without loading entire file into memory
+- [Phase 02-file-transfer-protocol]: CHUNK_SIZE exported from types/transfer.ts and re-exported from chunker.ts — single source of truth
+- [Phase 02-file-transfer-protocol]: assembleAndDownload uses 10-second setTimeout for URL.revokeObjectURL — gives browser time to start download before releasing blob URL
 
 ### Pending Todos
 
@@ -83,6 +87,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-10T13:15:00.000Z
-Stopped at: Completed 01-foundation-connection-03-PLAN.md
+Last session: 2026-03-10T13:44:54.549Z
+Stopped at: Completed 02-file-transfer-protocol-01-PLAN.md
 Resume file: None
