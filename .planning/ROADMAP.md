@@ -13,7 +13,7 @@ Four phases deliver a complete, cross-platform P2P file sharing app. The first p
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Connection** - Project scaffold, PeerJS signaling, QR code generation and scanning, connection state machine (completed 2026-03-10)
-- [ ] **Phase 2: File Transfer Protocol** - Chunked backpressure-aware transfer, metadata handshake, progress tracking, multiple files
+- [x] **Phase 2: File Transfer Protocol** - Chunked backpressure-aware transfer, metadata handshake, progress tracking, multiple files (completed 2026-03-10)
 - [ ] **Phase 3: Full UI & UX** - Complete sender/receiver flows, dark mode, mobile-first layout, animated progress
 - [ ] **Phase 4: Cross-Platform Hardening** - iOS Safari mitigations, Android Chrome validation, desktop browser compatibility, camera permission UX
 
@@ -45,11 +45,11 @@ Plans:
   3. Both sender and receiver see a real-time progress percentage and MB/s transfer speed during transfer
   4. A 200MB+ file transfers successfully without the browser tab crashing on either device
   5. After transfer completes, clicking "New transfer" resets both sides without a page reload
-**Plans:** 3 plans
+**Plans:** 3/3 plans complete
 Plans:
-- [ ] 02-01-PLAN.md — Transfer types, chunker, assembler, transfer reducer (pure logic + TDD)
-- [ ] 02-02-PLAN.md — Extend usePeer, build useFileTransfer hook with backpressure + progress
-- [ ] 02-03-PLAN.md — Sender/receiver UI components, page wiring, human-verify end-to-end
+- [x] 02-01-PLAN.md — Transfer types, chunker, assembler, transfer reducer (pure logic + TDD)
+- [x] 02-02-PLAN.md — Extend usePeer, build useFileTransfer hook with backpressure + progress
+- [x] 02-03-PLAN.md — Sender/receiver UI components, page wiring, human-verify end-to-end
 
 ### Phase 3: Full UI & UX
 **Goal**: The app has a polished, mobile-first dark mode interface that guides users through the send or receive flow without confusion
@@ -60,7 +60,10 @@ Plans:
   2. Receiver view flows clearly: QR scanner → file preview → download progress in a single screen
   3. The app is usable and readable on a 375px phone screen in dark mode without horizontal scrolling
   4. Transfer progress is visually engaging beyond a plain bar (animated, communicates active state)
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 03-01-PLAN.md — TabBar component, route update, page layout restructure, dark mode hierarchy, mobile sizing
+- [ ] 03-02-PLAN.md — Shimmer animation on progress bars, human-verify complete UI polish
 
 ### Phase 4: Cross-Platform Hardening
 **Goal**: The app works reliably on all target platforms including iOS Safari as both sender and receiver, Android Chrome, and all major desktop browsers
@@ -81,6 +84,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Connection | 3/3 | Complete   | 2026-03-10 |
-| 2. File Transfer Protocol | 0/3 | Not started | - |
-| 3. Full UI & UX | 0/TBD | Not started | - |
+| 2. File Transfer Protocol | 3/3 | Complete | 2026-03-10 |
+| 3. Full UI & UX | 0/2 | Not started | - |
 | 4. Cross-Platform Hardening | 0/TBD | Not started | - |
