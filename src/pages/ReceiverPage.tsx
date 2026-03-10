@@ -1,13 +1,17 @@
 import { useParams, useNavigate } from 'react-router';
 import { usePeer } from '../hooks/usePeer';
+import { useFileTransfer } from '../hooks/useFileTransfer';
 import { QRScanner } from '../components/receiver/QRScanner';
+import { FilePreview } from '../components/receiver/FilePreview';
+import { ReceiveProgress } from '../components/receiver/ReceiveProgress';
 import { ConnectionStatus } from '../components/shared/ConnectionStatus';
 import { ErrorBanner } from '../components/shared/ErrorBanner';
 
 export default function ReceiverPage() {
   const { peerId } = useParams<{ peerId: string }>();
   const navigate = useNavigate();
-  const { state, retry } = usePeer('receiver', peerId);
+  const { state, retry, connection } = usePeer('receiver', peerId);
+  const { state: transferState, acceptTransfer, declineTransfer } = useFileTransfer(connection);
 
   return (
     <div className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center p-4">
@@ -35,9 +39,53 @@ export default function ReceiverPage() {
             )}
 
             {state.status === 'connected' && (
-              <p className="text-lg font-medium text-green-400">
-                Connected! Waiting for files...
-              </p>
+              <>
+                {transferState.status === 'idle' && (
+                  <p className="text-lg font-medium text-green-400">
+                    Connected! Waiting for files...
+                  </p>
+                )}
+
+                {transferState.status === 'awaiting-accept' && transferState.pendingMeta && (
+                  <div className="w-full">
+                    <FilePreview
+                      meta={transferState.pendingMeta}
+                      onAccept={acceptTransfer}
+                      onDecline={declineTransfer}
+                    />
+                  </div>
+                )}
+
+                {transferState.status === 'transferring' && (
+                  <div className="w-full">
+                    <ReceiveProgress
+                      progress={transferState.progress}
+                      perFileProgress={transferState.perFileProgress}
+                      speedMBps={transferState.speedMBps}
+                      currentFileIndex={transferState.currentFileIndex}
+                      totalFiles={transferState.totalFiles}
+                      status={transferState.status}
+                    />
+                  </div>
+                )}
+
+                {transferState.status === 'complete' && (
+                  <div className="w-full">
+                    <ReceiveProgress
+                      progress={transferState.progress}
+                      perFileProgress={transferState.perFileProgress}
+                      speedMBps={transferState.speedMBps}
+                      currentFileIndex={transferState.currentFileIndex}
+                      totalFiles={transferState.totalFiles}
+                      status={transferState.status}
+                    />
+                  </div>
+                )}
+
+                {transferState.status === 'declined' && (
+                  <p className="text-yellow-400 text-center">You declined the transfer.</p>
+                )}
+              </>
             )}
 
             {state.status === 'error' && (
