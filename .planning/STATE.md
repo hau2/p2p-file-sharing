@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-foundation-connection-02-PLAN.md
-last_updated: "2026-03-10T12:58:33.001Z"
-last_activity: 2026-03-10 — Plan 01 (foundation scaffolding) complete
+stopped_at: Completed 01-foundation-connection-03-PLAN.md
+last_updated: "2026-03-10T13:15:00.000Z"
+last_activity: 2026-03-10 — Plan 03 (QR connection UI + end-to-end flow) complete
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
-  percent: 33
+  completed_plans: 3
+  percent: 100
 ---
 
 # Project State
@@ -21,36 +21,37 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-10)
 
 **Core value:** Any two devices can transfer files directly by scanning a QR code — zero friction, zero signup, zero server storage.
-**Current focus:** Phase 1 — Foundation & Connection
+**Current focus:** Phase 1 complete — Foundation & Connection
 
 ## Current Position
 
-Phase: 1 of 4 (Foundation & Connection)
-Plan: 2 of 3 complete in current phase
-Status: In progress — Plan 02 complete, ready for Plan 03
-Last activity: 2026-03-10 — Plan 02 (connection state machine + usePeer hook) complete
+Phase: 1 of 4 (Foundation & Connection) — COMPLETE
+Plan: 3 of 3 complete in current phase
+Status: Phase 1 complete — ready for Phase 2 (File Transfer)
+Last activity: 2026-03-10 — Plan 03 (QR connection UI + human-verified end-to-end flow) complete
 
-Progress: [███████░░░] 67%
+Progress: [██████████] 100% (Phase 1 complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 4 min
-- Total execution time: 4 min
+- Total plans completed: 3
+- Average duration: ~8 min
+- Total execution time: ~24 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation-connection | 1/3 | 4 min | 4 min |
+| 01-foundation-connection | 3/3 | ~24 min | ~8 min |
 
 **Recent Trend:**
-- Last 5 plans: 4 min
+- Last 5 plans: ~8 min
 - Trend: —
 
 *Updated after each plan completion*
 | Phase 01-foundation-connection P02 | 3 | 2 tasks | 7 files |
+| Phase 01-foundation-connection P03 | ~15 | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,7 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-connection]: Added peerjs to optimizeDeps.include in vite.config.ts — PeerJS ships as UMD, Vite requires explicit pre-bundling
 - [Phase 01-foundation-connection]: Used vi.hoisted() for MockPeer class definitions in usePeer tests — vi.mock factory is hoisted before class declarations, must use vi.hoisted() to make mock classes available
 - [Phase 01-foundation-connection]: shouldCreatePeer useRef flag pattern for retry in usePeer — avoids adding state to Peer creation effect dependencies which would recreate Peer on every state change
+- [Phase 01-foundation-connection P03]: React StrictMode double-mount guard via hasInitialized useRef in usePeer — prevents second effect mount from creating a duplicate PeerJS Peer instance that immediately self-destructs
 
 ### Pending Todos
 
@@ -76,11 +78,11 @@ None yet.
 
 ### Blockers/Concerns
 
-- Phase 1: `@yudiel/react-qr-scanner` iOS WebKit behavior on real devices is not fully verified — treat iOS QR scanning as a risk during Phase 1 testing
+- Phase 2: `@yudiel/react-qr-scanner` iOS WebKit behavior on real devices is not fully verified — treat iOS QR scanning as a risk during Phase 2 testing
 - Phase 2: File System Access API `createWritable()` availability on iOS Safari is limited — streaming write for large files needs fallback design before Phase 2 implementation
 
 ## Session Continuity
 
-Last session: 2026-03-10T12:58:27.441Z
-Stopped at: Completed 01-foundation-connection-02-PLAN.md
+Last session: 2026-03-10T13:15:00.000Z
+Stopped at: Completed 01-foundation-connection-03-PLAN.md
 Resume file: None

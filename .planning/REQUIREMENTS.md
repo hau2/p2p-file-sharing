@@ -10,11 +10,11 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Connection
 
 - [x] **CONN-01**: User can create a peer connection that generates a unique peer ID
-- [ ] **CONN-02**: App generates a QR code encoding the receiver URL with peer ID
-- [ ] **CONN-03**: QR code is large, clean, and scannable from ~30cm distance
-- [ ] **CONN-04**: Receiver can scan QR code via camera to auto-connect to sender
+- [x] **CONN-02**: App generates a QR code encoding the receiver URL with peer ID
+- [x] **CONN-03**: QR code is large, clean, and scannable from ~30cm distance
+- [x] **CONN-04**: Receiver can scan QR code via camera to auto-connect to sender
 - [x] **CONN-05**: App shows connection status: "Waiting...", "Connected", "Transferring...", "Done!"
-- [ ] **CONN-06**: Copy-link fallback button copies shareable URL to clipboard
+- [x] **CONN-06**: Copy-link fallback button copies shareable URL to clipboard
 - [x] **CONN-07**: QR auto-expires after transfer completion or 5-minute timeout
 - [x] **CONN-08**: Connection errors display clear messaging with retry option
 
@@ -86,11 +86,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | CONN-01 | Phase 1 | Complete |
-| CONN-02 | Phase 1 | Pending |
-| CONN-03 | Phase 1 | Pending |
-| CONN-04 | Phase 1 | Pending |
+| CONN-02 | Phase 1 | Complete |
+| CONN-03 | Phase 1 | Complete |
+| CONN-04 | Phase 1 | Complete |
 | CONN-05 | Phase 1 | Complete |
-| CONN-06 | Phase 1 | Pending |
+| CONN-06 | Phase 1 | Complete |
 | CONN-07 | Phase 1 | Complete |
 | CONN-08 | Phase 1 | Complete |
 | XFER-01 | Phase 2 | Pending |
