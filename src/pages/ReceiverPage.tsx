@@ -113,6 +113,9 @@ export default function ReceiverPage() {
           </>
         )}
       </div>
+      <footer className="mt-auto pt-8 text-center text-xs text-gray-600">
+        Le Cong Hau (leconghau095@gmail.com) 2026
+      </footer>
     </div>
   );
 }
